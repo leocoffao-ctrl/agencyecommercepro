@@ -17,7 +17,21 @@ Le type d'entité traité (libellé, page pivot, préfixe d'URL, type de schema,
 
 ## Déroulé pour chaque entité
 
+### 0. Repérer avec un annuaire d'inspiration (facultatif)
+Si `kit.config.json` déclare des annuaires tiers dans `directory.inspiration_sources` (`url`, `couverture` géographique ou thématique, `usage`), consulte-les à chaque nouvelle fiche ou nouveau lot, **comme repérage uniquement** :
+- **Choisir les prochaines entités** : celles que l'annuaire classe le plus haut (score, nombre de lieux qui les proposent) et qui manquent encore à ton annuaire.
+- **Savoir quoi vérifier** : angle, points forts, fournisseur, lieux qui proposent le produit de l'entité, fermetures définitives, nouveautés. Ce sont des pistes de recherche, pas des faits.
+- **Mailler entre types** : quand l'annuaire liste les lieux qui servent ou revendent une entité, cela alimente un passage « où le trouver » dans le bloc d'achat, les liens vers tes fiches de l'autre type déjà publiées, et la liste des fiches à créer.
+
+Règles strictes :
+- **Ne jamais citer ni lier l'annuaire d'inspiration** : ni dans les sources, ni dans le texte, ni dans le JSON-LD. La phrase du bloc Sources sur les annuaires reste inchangée.
+- **Contenu 100 % original** : aucune phrase, tournure, structure de description, note ni score repris.
+- Chaque fait repéré est **revérifié sur une source autorisée** (prompt master §1.2) et c'est elle qu'on cite. Sans confirmation, on ne l'écrit pas.
+- Hors de la couverture déclarée de l'annuaire, il n'apporte rien : garde la méthode habituelle.
+
 ### 1. Cadrage
+Quand l'utilisateur dit « commence à la ligne N » d'une liste, confirme en une phrase quelle entité cela désigne (ligne de tableur en-tête compris, ou rang) avant de produire.
+
 Si une liste de priorités existe, lis la ligne de l'entité : slug cible, URL existantes, état d'indexation, prérequis technique (redirection, fusion), statut de partenariat. Les prérequis vont dans le rapport de livraison : la fiche ne se publie pas avant.
 
 Si une fiche existe déjà en ligne, récupère-la : elle donne des pistes, **mais ce n'est pas une source**. Tout fait repris se revérifie, et les écarts constatés se signalent.
@@ -28,10 +42,11 @@ Pour un lieu, qualifie d'abord (prompt master §1.4) : existe-t-il encore sous c
 Sources autorisées, dans l'ordre du prompt master §1.2. Jamais d'annuaire tiers ni d'agrégateur.
 
 Techniques qui marchent :
-- **Offre et prix** : flux publics de la boutique de l'entité quand ils existent (WooCommerce `/wp-json/wc/store/v1/products`, Shopify `/products.json`), sinon lecture des pages de catégorie. Calcule toujours le prix unitaire comparable et note la disponibilité.
+- **Offre et prix** : flux publics de la boutique de l'entité quand ils existent (WooCommerce `/wp-json/wc/store/v1/products?per_page=100` puis `/products/<id_variation>` pour le prix de chaque format ; Shopify `/products.json?limit=250`, qui peut revenir vide si les produits sont masqués du canal), sinon lecture des pages de catégorie (PrestaShop : les vignettes `article.product-miniature`, le format se lit souvent dans l'ancre de l'URL). Calcule toujours le prix unitaire comparable, vérifie si le grand format est dégressif et note la disponibilité.
 - **Création, forme juridique** : registre officiel des entreprises du pays, à partir de l'identifiant lu dans les mentions légales du site officiel.
 - **Identifiant de lieu, note, horaires** : outil de recherche de lieux, sur l'adresse exacte. Note, nombre d'avis et date de relevé. Plusieurs établissements = plusieurs identifiants. Croise le site et la fiche d'établissement : les horaires divergent souvent, signale-le.
-- **Histoire** : page de présentation, blog officiel, presse relayée par l'entité (remonte à l'article original).
+- **Histoire** : page de présentation, blog officiel (WordPress : `/wp-json/wp/v2/posts`), campagne de financement participatif de l'entité, presse relayée par l'entité (remonte à l'article original).
+- **Lieux qui proposent l'entité** : site de l'entité quand il liste ses revendeurs ou clients, site du lieu, presse. Un annuaire d'inspiration peut donner la piste, jamais la preuve.
 - **Comptes sociaux** : ceux affichés sur le site officiel.
 
 Écris la fiche de données en YAML avec, pour chaque champ, la valeur, la source et la date. Champ inconnu = vide, et le bloc correspondant disparaît ou le dit (« non communiqué »).

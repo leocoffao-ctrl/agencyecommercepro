@@ -125,6 +125,8 @@ assets:
 
 **Interdits comme source** : les autres annuaires, les agrégateurs, les fiches concurrentes. Reprendre leur chiffre propage leur erreur et fait perdre l'avantage.
 
+**Annuaire d'inspiration** : un annuaire tiers déclaré dans `directory.inspiration_sources` peut servir à repérer (quelles entités couvrir, quoi vérifier, quels lieux proposent l'entité, quelles fermetures), jamais à prouver. Il n'est ni cité, ni lié, ni repris : ni texte, ni tournure, ni structure, ni score. Tout fait repéré se revérifie sur une source de la liste ci-dessus, qui seule est citée ; sans confirmation, il n'est pas écrit.
+
 **Données personnelles** : le parcours privé d'un dirigeant tiré de la presse (santé, situation administrative, vie familiale) ne va pas dans la fiche. Nom, rôle et ce que l'entité revendique elle-même suffisent.
 
 ### 1.3 Convention de slug, une seule
@@ -369,7 +371,8 @@ L'encart génère des prises de contact, signale la nature éditoriale de la fic
 1. Entités déjà partenaires : conversion immédiate, aucun risque relationnel.
 2. Entités à fort volume de recherche sur leur nom.
 3. Entités sans site performant : elles ont le plus à gagner.
-4. Le reste, en volume.
+4. Entités les mieux classées dans un annuaire d'inspiration (score, nombre de lieux qui les proposent) et absentes de l'annuaire.
+5. Le reste, en volume.
 
 ### 9.4 Garde-fous juridiques
 

@@ -1,6 +1,6 @@
 {
   "_aide": "État de synchronisation du kit avec le projet d'origine : empreinte de chaque skill source au dernier passage, et skills du kit qui en dérivent. Mis à jour par la procédure kit-sync.",
-  "dernier_passage": "2026-10-26",
+  "dernier_passage": "2026-12-07",
   "sources": {
     "coffao-ad-creative": {
       "cible": [
@@ -49,13 +49,13 @@
       "cible": [
         "vk-content/directory-pages"
       ],
-      "empreinte": "6b994201f9c934809a0d3e2e5d72a948ba96fb086f85f072c1920f63e3129a92"
+      "empreinte": "713a56c56d2b31fe215c4baa0165722f00a69055f8fac4160d6d994a8f5adef4"
     },
     "coffao-fiches-torrefacteurs": {
       "cible": [
         "vk-content/directory-pages"
       ],
-      "empreinte": "676997db068d7b91014c7987e46b2c155935d429b98816e400d3365122dd6f44"
+      "empreinte": "6fddaaa20330e669b92abf66d9e06b998d575905244c10fad87551fb8b98e751"
     },
     "coffao-mascottes-reels": {
       "cible": [
